@@ -1,0 +1,11 @@
+[project]
+name = "team-task-tracker"
+version = "0.1.0"
+description = "AIDLC 핸드북 러닝 예제 — 팀 할 일 관리 서비스"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+# tests가 `from app...` 로 import 할 수 있도록 프로젝트 루트를 경로에 추가.
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

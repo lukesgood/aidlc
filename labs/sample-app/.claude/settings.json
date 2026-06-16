@@ -1,0 +1,31 @@
+{
+  "//": "Lab 04 — 커스텀 하네스 예시. Claude Code가 이 디렉터리에서 열릴 때 적용된다.",
+
+  "permissions": {
+    "//": "Guardrails — 파괴적 명령은 차단하거나 승인을 요구한다.",
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(docker *)",
+      "Bash(git push*)"
+    ]
+  },
+
+  "hooks": {
+    "//": "Verification Loop — 코드를 수정할 때마다 테스트를 자동 실행한다.",
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python -m pytest -q 2>&1 | tail -n 20"
+          }
+        ]
+      }
+    ]
+  }
+}
